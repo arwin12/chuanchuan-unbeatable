@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="IByiL4DcEFaVEGADAUKwTQ">
+
+<head data-page-node-id="GnDL3VIkwHGU2ER5s5Mark">
+  <meta charset="UTF-8" data-page-node-id="dDst7gyw5tyYJ6COAXTQF9" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="2W9PClyYHB9HKUdJ8XjbeA" />
+  <title>川川超级无敌</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121920'/%3E%3Ctext x='16' y='23' font-size='15' font-weight='bold' text-anchor='middle' fill='%23ffb020'%3ECC%3C/text%3E%3C/svg%3E" data-page-node-id="34TRHd0zPsVtGwjtIi7fgv" />
+  <link rel="stylesheet" href="css/style.css" data-page-node-id="FZOa4ZnpGtbHdG7M6J1kkx" />
+</head>
+
+<body data-page-node-id="bEOKe0w5uxEbP0BJCQnyMz">
+  <canvas id="game" data-page-node-id="HUEPsotf5XKemYlfUViozp"></canvas>
+
+  <!-- ================= 主菜单 / 战术大厅 ================= -->
+  <div id="lobby" class="screen" data-page-node-id="DkaWNf3ud33qx99NQQE91k">
+    <div class="lobby-bg" data-page-node-id="dYJcIGnLJpzF69lHTjCVlw"></div>
+    <header class="lobby-head" data-page-node-id="OaEFMQgjC7V1QWJHBRMGzF">
+      <div class="brand" data-page-node-id="zkM3dYL4E6amHBq21WCN05">
+        <div class="brand-mark" data-page-node-id="jM6Dp8UKcJd97YPSET15by">▲</div>
+        <div data-page-node-id="wFnUlku2TmDHirxuudASe7">
+          <h1 data-page-node-id="TCtAuCWyTimCqwj8vjTiFc">川川<span data-page-node-id="8VSm8ZWkFw0VkmKcAtLNsb">超级无敌</span></h1>
+          <p class="brand-sub" data-page-node-id="PhgMY6UvpOghxpUEPsWPsB">方块战术射击</p>
+        </div>
+      </div>
+      <div class="wallet" data-page-node-id="6XfUqN3Uw7UHZ0PDgXrJZ6">
+        <span class="wallet-icon" data-page-node-id="37ii9ZjBowlodYoH4hyPmM">$</span>
+        <span id="lobbyCash" data-page-node-id="JrtW22iGf96DMyuvoGnr4o">0</span>
+      </div>
+    </header>
+
+    <nav class="lobby-tabs" data-page-node-id="hk98gVm1cQPxmDYwjTMmCT">
+      <button class="tab active" data-tab="deploy" data-page-node-id="veWWuPka4YwisuajphafuR">出击</button>
+      <button class="tab" data-tab="loadout" data-page-node-id="ZEqf5ILmjEVwf0DAu3nEFp">装备栏</button>
+      <button class="tab" data-tab="armory" data-page-node-id="8RABpHiqwENYJXaCSkvq7x">军械库</button>
+      <button class="tab" data-tab="ammo" data-page-node-id="3CmLe3I63UPKWYhFaVQKBd">弹药补给</button>
+      <button class="tab" data-tab="mods" data-page-node-id="5fddyDkhiuBPSToG5FIGN5">枪械改装</button>
+      <button class="tab" data-tab="skills" data-page-node-id="DnGRrTIRDzH8RzCss2bJKH">技能</button>
+    </nav>
+
+    <main class="lobby-body" data-page-node-id="zRv6mIPvZHnLgOVGlytQTU">
+      <!-- ---------- 出击：地图选择 ---------- -->
+      <section class="pane active" id="pane-deploy" data-page-node-id="UA16mXQxAA798z7T4iAlsn">
+        <div class="pane-title" data-page-node-id="sOifvBbPgMONiL26eywmM0">
+          <h2 data-page-node-id="EjqrLyLiS7GLEvaL9mGIa1">选择作战地图</h2>
+          <p id="mapSubtitle" data-page-node-id="e9QEOryLSKJPPbAqRbJAmA">8 张战区，各自的地形与节奏。每局坚持越久，收益越高。</p>
+        </div>
+        <div id="mapList" class="map-list" data-page-node-id="LnugXxVq9iUSlnSaied7nm"></div>
+        <div class="diff-row" data-page-node-id="JZC41gcasD3qbg4Hv5EI3x">
+          <span class="diff-label" data-page-node-id="IrECBDmDFi0ZDYI3v58JmD">敌人强度</span>
+          <div id="diffPicker" class="diff-picker" data-page-node-id="Ga6WmHBvhzEnYzIfuvCNpf"></div>
+        </div>
+        <div class="deploy-ammo" id="deployAmmo" data-page-node-id="FyWV9eDrdL6BCRueZEEPEa"></div>
+      </section>
+
+      <!-- ---------- 装备栏 ---------- -->
+      <section class="pane" id="pane-loadout" data-page-node-id="RkRnyAaL932gmLTDYXyFeP">
+        <div class="pane-title" data-page-node-id="yATdekCc2vZrnIHC5EKBiG">
+          <h2 data-page-node-id="fUREz5o3J0FmyGHMqoN6Dl">装备栏</h2>
+          <p data-page-node-id="CqUoQnXy0Xd00OlNi6DwAB">主武器 / 副武器 / 护甲 / 战术道具。权重由护甲与枪托决定。</p>
+        </div>
+        <div class="loadout-grid" data-page-node-id="a7g5ct6SkvKYKt6fsHRfBY">
+          <div class="slot-card" data-slot="primary" data-page-node-id="CGnemBhSPOzrHemZstr1un">
+            <div class="slot-label" data-page-node-id="L5EgGzFcIPfFlwksrPotuM">主武器</div>
+            <div class="slot-body" id="slotPrimary" data-page-node-id="zV7GYc4xBladNdTWF9CxQ8"></div>
+            <button class="btn-mini" data-pick="primary" data-page-node-id="DTCofj4pbNahoF19GER56L">更换</button>
+          </div>
+          <div class="slot-card" data-slot="secondary" data-page-node-id="XRDeyzggc8hsZQvbUy2fxt">
+            <div class="slot-label" data-page-node-id="OlUqgA5LQGzG9maWbRBT1r">副武器</div>
+            <div class="slot-body" id="slotSecondary" data-page-node-id="8tS4D6WBsE3nAqYaiHjezJ"></div>
+            <button class="btn-mini" data-pick="secondary" data-page-node-id="AJvC6HTLUDnwHBeIJ8Rws8">更换</button>
+          </div>
+          <div class="slot-card" data-slot="armor" data-page-node-id="adku0sT39zjULJpilGO8vO">
+            <div class="slot-label" data-page-node-id="pclNa96ve225HqMUw3Q74k">护甲</div>
+            <div class="slot-body" id="slotArmor" data-page-node-id="YNOYhvhdaHnuCas2SjsPbm"></div>
+            <button class="btn-mini" data-pick="armor" data-page-node-id="XHLnFqk2JrS86fCKdB2C4A">更换</button>
+          </div>
+          <div class="slot-card" data-slot="helmet" data-page-node-id="mzwGZDgDZOJaGoDXoiCeFf">
+            <div class="slot-label" data-page-node-id="OciRfHCIcVx8HzE5xhA33s">头盔</div>
+            <div class="slot-body" id="slotHelmet" data-page-node-id="hK3S6ChTPYIMbD3pGnNROg"></div>
+            <button class="btn-mini" data-pick="helmet" data-page-node-id="Me60amuGNPuomVIMLF5E26">更换</button>
+          </div>
+          <div class="slot-card" data-slot="nvg" data-page-node-id="zqSZSMJKIuAPYnQtYDwgOp">
+            <div class="slot-label" data-page-node-id="vBspCqpRUANjvbypVc0p8b">夜视仪</div>
+            <div class="slot-body" id="slotNvg" data-page-node-id="v8tGKrT6fF9kvxGSKdY9Do"></div>
+            <button class="btn-mini" data-pick="nvg" data-page-node-id="AzNSFVYIR2AwoocH2zsspp">更换</button>
+          </div>
+          <div class="slot-card" data-slot="gear" data-page-node-id="eoFS5gi1eaeYhaYYPbgOqy">
+            <div class="slot-label" data-page-node-id="oG8orTun9gaZ9iBMaiL8gM">战术道具</div>
+            <div class="slot-body" id="slotGear" data-page-node-id="YQMHoOtYbpWsjy1RQZFHNM"></div>
+          </div>
+        </div>
+        <div class="stat-panel" id="loadoutStats" data-page-node-id="KSiIg9WvSxFv9DTHoBWTzp"></div>
+      </section>
+
+      <!-- ---------- 军械库 / 商店 ---------- -->
+      <section class="pane" id="pane-armory" data-page-node-id="80byoUAytw5Ea94DixNnVT">
+        <div class="pane-title" data-page-node-id="jMWVIQMnpKaGfLgfQMMYQS">
+          <h2 data-page-node-id="OzvDTgOeDXx6rMRGezURbG">军械库</h2>
+          <p data-page-node-id="NtBF7CP4c2Z17RQ3Bk4e2S">用战斗积攒的金币购买枪械与护甲。已购武器永久解锁。</p>
+        </div>
+        <div class="filter-row" id="armoryFilter" data-page-node-id="UgfMWt5aO7KwVjVzoPEppn"></div>
+        <div id="armoryGrid" class="card-grid" data-page-node-id="Jzwce4vWoNqAJoHsluEavf"></div>
+      </section>
+
+      <!-- ---------- 弹药补给 ---------- -->
+      <section class="pane" id="pane-ammo" data-page-node-id="r7IAXE6iinpNY7tbRtcLkQ">
+        <div class="pane-title" data-page-node-id="8hC7x5ZgjA3qM8W6qzVLPW">
+          <h2 data-page-node-id="vmw5Xszno1EvysCTymde7l">弹药补给</h2>
+          <p data-page-node-id="s1kHXUzOnoFxChNUc020Zi">弹药无限供应，可反复补充；同一种补给每买一次，单价永久上涨 ¥500。每次进入战区会从仓库出库备弹，战区内击杀与波次奖励也会掉落弹药。</p>
+        </div>
+        <div class="pane-subtitle" data-page-node-id="DVuRBaIa69H3fQRzGKkeEi">选择弹药等级</div>
+        <div class="ammo-tier-row" id="ammoTierPicker" data-page-node-id="iLWBD3Tr1ftykSg7Mfn8TC"></div>
+        <div class="ammo-stock" id="ammoStock" data-page-node-id="DnMRYUPij7Z80Ibr7Y1VXH"></div>
+        <div id="ammoGrid" class="card-grid" data-page-node-id="RhErBeZPn4d57AtOI7qWPq"></div>
+      </section>
+
+      <!-- ---------- 枪械改装 ---------- -->
+      <section class="pane" id="pane-mods" data-page-node-id="Ba7tsp7rBygIWGVp7LVKxm">
+        <div class="pane-title" data-page-node-id="5yHamqdxE5dJxqdDimSGj3">
+          <h2 data-page-node-id="Fk41qj22EMKYkEaZBOoOaN">枪械改装</h2>
+          <p data-page-node-id="5dZPrfB1bQtvIxudDYAbo6">每把枪 9 个改装位。左侧预览实时更新，右侧可安装 / 卸下。</p>
+        </div>
+        <div class="mods-wrap" data-page-node-id="uNDRxpGg3QGoq1OrrAMthC">
+          <div class="mods-left" data-page-node-id="rV7rn1Dz10Goxl92MKUNWf">
+            <div class="gun-selector" id="gunSelector" data-page-node-id="wB895f90FSozyAMiPndD1U"></div>
+            <div class="gun-preview" data-page-node-id="Kg6z2ZPGccE4pFaiabbLgs">
+              <canvas id="previewCanvas" data-page-node-id="EsgTedMuhuHvpL9F6VQtmS"></canvas>
+              <div class="preview-hint" data-page-node-id="B9xpiLIfyT2Q0K2OQbwxar">拖动旋转 · 滚轮缩放</div>
+            </div>
+            <div class="gun-stats" id="gunStats" data-page-node-id="4Fs4w3QQaC9qBOtphdy1vK"></div>
+          </div>
+          <div class="mods-right" id="modsRight" data-page-node-id="cggaisVcJsDoFTMFXG4TA1"></div>
+        </div>
+      </section>
+
+      <!-- ---------- 技能 ---------- -->
+      <section class="pane" id="pane-skills" data-page-node-id="PP5frkCm2dAjiRug87YoGH">
+        <div class="pane-title" data-page-node-id="Or0pIygczUp2xmFqs6fbQF">
+          <h2 data-page-node-id="fk2Zt6FD3jlnYGzgphVAV6">作战技能</h2>
+          <p data-page-node-id="PkrO2RlrZcNyy7aSVjBOGb">四个主动技能，独立冷却。冷却结束自动就绪。</p>
+        </div>
+        <div id="skillList" class="skill-list" data-page-node-id="BqnACOK3rEZzewXydALXE0"></div>
+        <div class="pane-title" style="margin-top:26px" data-page-node-id="SVzgaqKbPwYgk2r7WQGJlH">
+          <h2 data-page-node-id="wiNbU905xi4N8x79A08x2A">生存系统</h2>
+          <p data-page-node-id="bk6v1nilxOPx1UycSKNCx9">饱食度会随移动与战斗下降。低于 30 时无法自动回血；归零会持续掉血。吃口粮或击杀敌人恢复。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lobby-foot" data-page-node-id="2QewW1k1iVFSfGbdRHrizJ">
+      <div class="foot-left" data-page-node-id="LFTTSmIFOWgqE3X8f3aMZl">
+        <span class="kv" data-page-node-id="mAhuhYbsOfOzH1rZ14Bec7">等级 <b id="lobbyLevel" data-page-node-id="b5IKJVov0SnFiQ68jGFCpZ">1</b></span>
+        <span class="kv" data-page-node-id="Zj5g52qMBQP8T5cSmILXxY">最高波次 <b id="lobbyBest" data-page-node-id="mCHymuFfDot2pPEhIMgs6f">0</b></span>
+      </div>
+      <button id="deployBtn" class="btn-primary" data-page-node-id="FdawS7CkudLJN9jzHecOe8">进入战区</button>
+    </footer>
+  </div>
+
+  <!-- ================= 游戏中 HUD ================= -->
+  <div id="hud" class="hidden" data-page-node-id="5BuPj59oBuGJ5DQ3ACh2jZ">
+    <div class="hud-top" data-page-node-id="L4BwIpeWgUq2KWUkSzS66d">
+      <div class="hud-left" data-page-node-id="sFaHEViM8Be0rzFJkoouDA">
+        <div class="bar-row" data-page-node-id="RjYZLOTX81f8n5DDcc9Ebf">
+          <span class="bar-label" data-page-node-id="9C51GBQBakKI1gVBlA8adU">HP</span>
+          <div class="bar hp-bar" data-page-node-id="bjg98rKvPxHyvvtcr2OUPr">
+            <div class="bar-fill" id="hpFill" data-page-node-id="ir8c0F8GG0BaeaPg4iqVoj"></div>
+            <span class="bar-text" id="hpText" data-page-node-id="oqdzBRfm1CoEJ0FUN34FYi">100</span>
+          </div>
+        </div>
+        <div class="bar-row" data-page-node-id="Sr6JQXkGs10p0LtPql6IK0">
+          <span class="bar-label" data-page-node-id="61OCLJ7Kc7WxwEslsTPvOs">护甲</span>
+          <div class="bar armor-bar" data-page-node-id="jgCG2ZsC037v5bs5r4eDO7">
+            <div class="bar-fill" id="armorFill" data-page-node-id="cP0dJUSKB5d5MM9iYF8EgB"></div>
+            <span class="bar-text" id="armorText" data-page-node-id="wIsyjzbrjV00I5YsDzgwrX">0</span>
+          </div>
+        </div>
+        <div class="bar-row" data-page-node-id="Mt7XPUyUmcfFHRekFGXVCf">
+          <span class="bar-label" data-page-node-id="cfHG4WukZzAm18PJhUVjWf">头盔</span>
+          <div class="bar helmet-bar" data-page-node-id="YwuLgdlsGddEefBT0zoORy">
+            <div class="bar-fill" id="helmetFill" data-page-node-id="lFSXB6H6elllP30DtlLDkU"></div>
+            <span class="bar-text" id="helmetText" data-page-node-id="YCuuSFFaGK9xdxyk2St7ZF">0%</span>
+          </div>
+        </div>
+        <div class="bar-row" data-page-node-id="CsTudKnJRqFS8XEX27qoWs">
+          <span class="bar-label" data-page-node-id="AXjqePCEogifQa7GjZRVrE">饱食</span>
+          <div class="bar food-bar" data-page-node-id="SBPtDGKnNCeOPjVRqAhF20">
+            <div class="bar-fill" id="foodFill" data-page-node-id="uwdU8t4jrZaUuHfpXWvufj"></div>
+            <span class="bar-text" id="foodText" data-page-node-id="69bqB1DibU2N4VYdIHA2hA">100</span>
+          </div>
+        </div>
+      </div>
+      <div class="hud-center" data-page-node-id="CHkEVJXaEYe19rSZue7C0C">
+        <div class="wave-info" data-page-node-id="4EpkYrxCWaGasRh5ad8fh9">
+          <div class="wave-num" data-page-node-id="WIQlGktLopfdwNC7pxC6D8">波次 <b id="waveNum" data-page-node-id="XrKJp8yG7kLog66AbMFx8y">1</b></div>
+          <div class="enemy-count" data-page-node-id="IRguHKOzH01sWHC0mCgw3H"><i class="dot" data-page-node-id="1elCFDc7ZD1gVzzDi835B4"></i><span id="enemyLeft" data-page-node-id="MNXcbkT3EB2DM5RCc3x7At">0</span> 名敌人</div>
+        </div>
+        <div class="objective" id="objectiveText" data-page-node-id="9AaKH0MbId6Jb0DSJHDmrg">清除全部敌人</div>
+      </div>
+      <div class="hud-right" data-page-node-id="4QysEX29cXqRJCjUMTwOXF">
+        <div class="cash-hud" data-page-node-id="6pANdKMpa7SMiHNpDq1l3v"><span data-page-node-id="HHQvCa4DQhO3jIGGKEb9xS">$</span><b id="hudCash" data-page-node-id="zA1vuxiIgXqWXIn9yqMoKi">0</b></div>
+        <div class="kill-hud" data-page-node-id="4m2MzIuGqtpgXGF7GL5glX">击杀 <b id="hudKills" data-page-node-id="AQj2reBpqXvtT8UsAwgc0W">0</b></div>
+        <div class="kda-hud" data-page-node-id="muDGDM86W29phIQn9BIo9i">命中率 <b id="hudAcc" data-page-node-id="tQmH7O59jYtZb4MPFEuVt3">--</b></div>
+      </div>
+    </div>
+
+    <div id="crosshair" data-page-node-id="f11EpNMoniMqcar8zOfOkm">
+      <div class="ch ch-t" data-page-node-id="TYYzGMfztyLWDfwPVyvg6d"></div>
+      <div class="ch ch-b" data-page-node-id="dXjPENbnXQ6qdOLqTbL6qT"></div>
+      <div class="ch ch-l" data-page-node-id="iFz4RihZ3qJYC3LU6MPj8e"></div>
+      <div class="ch ch-r" data-page-node-id="E3nJEUp5fgpjBSTFMus3Oz"></div>
+      <div class="ch-dot" data-page-node-id="YSHjaEyHj19EODPCQDwZ2y"></div>
+    </div>
+    <div id="interactHint" class="hidden" data-page-node-id="88zXB70NlaghO6qVcAFbix">按 <kbd data-page-node-id="0zqIXFhMGzcfTu4nRXPx7t">F</kbd> 打开武器选择</div>
+    <div id="scopeOverlay" class="hidden" data-page-node-id="efZLuSEBD0pl3mYNK4Fq2L">
+      <div class="scope-vignette" data-page-node-id="xQZtKAHs8UxO439ptaiGhO"></div>
+      <div class="scope-ring" data-page-node-id="TIOtlWEGYZaiKbIeonBSr6"></div>
+      <div class="scope-h" data-page-node-id="qgVZuFfA26SvarZybKmJ6E"></div>
+      <div class="scope-v" data-page-node-id="y4bkB6AsQR1gEXEFMk99UT"></div>
+      <div class="scope-dot" data-page-node-id="MT51MZTdOkUhOL1K7FfEGr"></div>
+      <span class="scope-mark m1" data-page-node-id="bymryGmHZ2N1Cllt6Dkh94"></span><span class="scope-mark m2" data-page-node-id="zyJ1FgEY1rT87q1uP3kHPI"></span>
+      <span class="scope-mark m3" data-page-node-id="LNHoLdk969CE8U5wqpHuwD"></span><span class="scope-mark m4" data-page-node-id="MbbhMHtD2Vvpu5wP73aRvn"></span>
+      <div class="scope-zoom" id="scopeZoom" data-page-node-id="nOfIjFUe9Isu8vUlAHvRZx">4×</div>
+    </div>
+    <div id="spinWrap" class="hidden" data-page-node-id="dSvulh9F2UxHAiSbBAGaEa">
+      <div class="spin-label" data-page-node-id="YM5grSjpvIFaoOHGCNQSX3">枪管预热 <b id="spinText" data-page-node-id="LFlnFuvb8pyRrZVuvsm1CM">0.0s</b></div>
+      <div class="spin-track" data-page-node-id="5uxDJcmCRtwHJYDQlZbexG"><div id="spinBar" data-page-node-id="fH1GRAdQpXTWQ4qQSd3RdD"></div></div>
+    </div>
+    <div id="hitMarker" data-page-node-id="VL2Ra80wAByt1XJtyT3KCo"></div>
+    <div id="damageDir" data-page-node-id="bDYEC7AELONDqrkVVQ2Usa"></div>
+    <div id="killFeed" data-page-node-id="PZClDXbRU6U7SqtrL2TFsk"></div>
+    <div id="popupFeed" data-page-node-id="4BPFQzfMIiqXnyYrh8oW9r"></div>
+
+    <!-- 夜视仪 / 红外滤光层 -->
+    <div id="nvgOverlay" class="hidden" data-page-node-id="hbu49XW9BVKf1ANo3McGPP">
+      <div class="nvg-grain" data-page-node-id="xPafePuxNyTSQpMLwS7IEz"></div>
+      <div class="nvg-scan" data-page-node-id="CNLtEBSuZbRTxR6u2teYx2"></div>
+      <div class="nvg-vignette" data-page-node-id="Z6EYRAlrKniE00OjVnZCNt"></div>
+      <div class="nvg-bracket tl" data-page-node-id="auxh3bSDEJdG2zwI6GJ6dy"></div><div class="nvg-bracket tr" data-page-node-id="ucSgepU8ssfecUNWhjyHmH"></div>
+      <div class="nvg-bracket bl" data-page-node-id="qwM6x9CBFZoMhJSDIBzyI1"></div><div class="nvg-bracket br" data-page-node-id="B003KqM94spTYJNX4Zmesq"></div>
+      <div class="nvg-info" data-page-node-id="0F1CdtJczdpw52vLNE1oOY"><span id="nvgGen" data-page-node-id="POUExcN2ahpwogn8zFsInl">GEN 3</span><span id="nvgGain" data-page-node-id="7UD2tJGdqS2w2ww84zO9zT">GAIN 0.85</span></div>
+    </div>
+
+    <!-- 相机模式指示 -->
+    <div id="camBadge" class="hidden" data-page-node-id="IekrppOwz0BIFo9lmAnH52"><kbd data-page-node-id="tHj6PmpAsoEy2paG1KLq7P">P</kbd> <b id="camModeName" data-page-node-id="Lj1btRrKFneBLl1LVgWvTz">第一人称</b></div>
+
+    <!-- 载具 HUD -->
+    <div id="vehHud" class="hidden" data-page-node-id="OTsNF5OR5oovHNpQPHYH9W">
+      <div class="veh-head" data-page-node-id="CNJ3a9k85MjUkHlNjIbKzh">
+        <span class="veh-name" id="vehName" data-page-node-id="qHhMASu3Agm3SiLPs7ICRu">—</span>
+        <span class="veh-kind" id="vehKind" data-page-node-id="zvChjKJHwy715Kav3ZfYeX">地面</span>
+      </div>
+      <div class="veh-bar" data-page-node-id="NyXmlLvWDOGf94bZAtk8hD"><div class="veh-fill" id="vehHpFill" data-page-node-id="i5vZBMjWeM79rAN0DcqJrJ"></div><span id="vehHpText" data-page-node-id="hEdwmETbXgxP6itWgouZsF">100%</span></div>
+      <div class="veh-rows" data-page-node-id="ZWrAbeQ0xCt9TESPD5o1WQ">
+        <div class="veh-row" data-page-node-id="N8l8QOomEE1zT8MOajqnl9"><span data-page-node-id="sj3R6XZki5h8Rl9WCpKlmw">速度</span><b id="vehSpeed" data-page-node-id="van9sV4nhl85h3P3ePc6CI">0</b><em data-page-node-id="R9zhQMYzkueduWoRc8bkmz">km/h</em></div>
+        <div class="veh-row" data-page-node-id="Sn9CDqAwoDG2Y5hXuwtuTi"><span data-page-node-id="jqHEeq2Hdfpue40NWoMneq">高度</span><b id="vehAlt" data-page-node-id="ZQDU2ogGQAXk0Ve6UHR5u0">0</b><em data-page-node-id="KrQc0TVkVXiB5B7Mljqvzo">m</em></div>
+        <div class="veh-row" data-page-node-id="vCcBrzdDWvE6jRknBYVthi"><span data-page-node-id="9I5KZFoJmWXlEWAe1Alm0D">导弹</span><b id="vehMsl" data-page-node-id="8uAHQur0sRNrrVHbUOtPBa">0</b><em data-page-node-id="f8B4ycMHDmHaNWgCIfpDtd">发</em></div>
+      </div>
+      <div class="veh-keys" data-page-node-id="oCjDPCbU5HpsGOIhddftvB">
+        <div data-page-node-id="xemFzb4AoOXHMunuWyCDwj"><kbd data-page-node-id="W6PIVWwfirr4gQGgbkDHYo">W</kbd><kbd data-page-node-id="mOEZC3Tdl5ctjZRLWFN80I">S</kbd> 前后 <kbd data-page-node-id="nPFFTCzXJlmxPs8qwVMohL">A</kbd><kbd data-page-node-id="7FRnDXm28Pjob4EcJEFdUm">D</kbd> 转向</div>
+        <div data-page-node-id="B6cZL8TMgKyhSsphBeHvcj"><kbd data-page-node-id="WcBAxRmotDlhBfYlQwGASH">左键</kbd> 机枪 <kbd data-page-node-id="toMGpME4DgKnPKR3gn0XuU">H</kbd> 导弹 <kbd data-page-node-id="KEiLezyA4hi2GGDUZf0z6X">M</kbd> 下车</div>
+        <div id="vehLiftHint" class="hidden"><kbd>空格</kbd> 上升 <kbd>Shift</kbd> 下降 <kbd>Ctrl</kbd> 快速降</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom" data-page-node-id="VfkzWne0OFDdARC4MEUeON">
+      <div class="weapon-panel" data-page-node-id="ngOtwahLNSqIrGTIiMbi42">
+        <div class="wp-name" id="wpName" data-page-node-id="MxbPODBXcTzDwDfVzBHDgW">—</div>
+        <div class="wp-ammo" data-page-node-id="JRqcUsMKNpHZBt4eEunDp5"><b id="ammoMag" data-page-node-id="VUv2ZZz4iDQ4trLV2mGJNB">0</b><span id="ammoReserve" data-page-node-id="PjJqpeBLC3heXF3iA1uAVi">/ 0</span></div>
+        <div class="wp-reload" id="reloadHint" data-page-node-id="0TXGTI2KFKV49Lnm4vTK7M">按 R 换弹</div>
+      </div>
+      <button id="opticToggle" class="optic-toggle" title="切换主镜 / 侧镜（V）" data-page-node-id="dGUk4blrpuHdXSbXMH6Avf">主镜 <kbd data-page-node-id="G6W7Zwr5E8Xj4G4B6MEwm9">V</kbd></button>
+      <div class="skill-panel" id="skillPanel" data-page-node-id="VaDWePhS3vu5LvEp30Ytbd"></div>
+      <div class="hint-panel" data-page-node-id="6AjLp5YTUNPw4wiVfBazRH">
+        <div data-page-node-id="p3qOkVnvUQHzsmRDQWQZhh"><kbd data-page-node-id="OJUg9ExT5R49ZNvyhsDLlS">WASD</kbd> 移动 <kbd data-page-node-id="OPwJQt1ksWSLXoqtZ9pqbg">Space</kbd> 跳跃 <kbd data-page-node-id="UA49XYXr3DxzlcTG6k5J1F">Shift</kbd> 技能冲刺</div>
+        <div data-page-node-id="CUJ8blcnaAA5LdYoY0F6Bw"><kbd data-page-node-id="cXMAVUYbTORqguGKNFQK3n">左键</kbd> 射击 <kbd data-page-node-id="NEzZn14uM4CvbFMkH07vx8">右键</kbd> 开镜 <kbd data-page-node-id="aCApUEHIAXDKpnDP6XZONl">R</kbd> 换弹 <kbd data-page-node-id="LQaLzpxJpa2PIDqfoVpbZU">1/2</kbd> 切枪</div>
+        <div data-page-node-id="UvS9IDcNfBDZZTc7YqYUfG"><kbd data-page-node-id="BO8O792VWV5UTh82JKgdYa">Q</kbd> 急救 <kbd data-page-node-id="v3HHuLPsLMN6g8x1DrDWZA">E</kbd> 扫描 <kbd data-page-node-id="6A00ZBhT1Zf3G6iUU1aidH">F</kbd> 拾取 <kbd data-page-node-id="8NgOoJSi6YRXwRZq4XjF2K">Esc</kbd> 暂停</div>
+        <div data-page-node-id="uKLoQNaYOzxGSY2akGZ6CO"><kbd data-page-node-id="ulJezoWlJkvBF4lizVO0ss">P</kbd> 视角 <kbd data-page-node-id="Bn10ho1FdH8uOC0HzUanIj">N</kbd> 夜视 <kbd data-page-node-id="wIU9xZEpfFi6EshkCqsIgT">M</kbd> 上下载具 <kbd>L</kbd> 皮肤</div>
+        <div id="lockHint" class="lock-hint" data-page-node-id="bQdv10dG3Fy66YsHHHbu8p"></div>
+      </div>
+    </div>
+
+    <div id="reloadBarWrap" class="hidden" data-page-node-id="uPn6meRn0hz9QgOK5AMSX9">
+      <div id="reloadBar" data-page-node-id="1vXUgTvh4azAVQz0MreQF5"></div>
+    </div>
+  </div>
+
+  <!-- ================= 靶场：免费武器体验 ================= -->
+  <div id="rangePicker" class="screen hidden" data-page-node-id="0TdGYR5vp1v41EoYQHMIxZ">
+    <div class="modal range-modal" data-page-node-id="OesNa67Nx7Y9U22yKu6aYu">
+      <div class="range-modal-head" data-page-node-id="NIXIiHyaDzZU2TfCIBpXaM">
+        <h2 data-page-node-id="LLsUwAaAjCqFkTzfUoFdYu">靶场 · 选择体验武器</h2>
+        <button id="rangePickerClose" class="btn-mini" data-page-node-id="P46kIynkfFKweH0TnSYTr9">关闭</button>
+      </div>
+      <p class="range-modal-tip" id="rangeModalTip" data-page-node-id="0aJi8OLKX3H1idBqPJOJOB">全部 25 把武器免费试用，无限弹药。仅限本张靶场地图，不会带入其他战区，也不会写入存档。</p>
+      <div id="rangeWeaponGrid" class="card-grid" data-page-node-id="EZcJjJ0LtjZxitqsicRwC6"></div>
+    </div>
+  </div>
+
+  <!-- ================= 载具体验场：改枪桌 ================= -->
+  <div id="padModPicker" class="screen hidden" data-page-node-id="DwCUSHGYVWQMX2hEYl0Elu">
+    <div class="modal pad-mod-modal" data-page-node-id="oqRTWUvKmOx4UvN3HiQ6Mg">
+      <div class="range-modal-head" data-page-node-id="LfXit8LOQDDHQoBHWeE2vX">
+        <h2 data-page-node-id="URqnqMYDFioKknBA5kTYFG">改装枪械 · 载具体验场</h2>
+        <button id="padModClose" class="btn-mini" data-page-node-id="6HaAN7bDGuIg0vLqLbGAvM">关闭</button>
+      </div>
+      <p class="range-modal-tip" data-page-node-id="4sHPzdyYGMypnEtH2ZgzRb">全部武器与配件免费改装，改好点「拿到手上」即可试用。仅限本图，离开后清空，不会写入存档。</p>
+      <div class="pad-mod-layout" data-page-node-id="WennCIDh3VrL3a4YW4eG2A">
+        <div class="pad-mod-left" data-page-node-id="VLJ9RRaoOTM5V3tFHo9XmJ">
+          <div class="pad-mod-label" data-page-node-id="y2YT63NXQCaAdeN172nsyk">选择武器</div>
+          <div id="padModGunChips" class="pad-mod-chips" data-page-node-id="FsqBBJRiVxPLh07DpcGMTG"></div>
+          <div class="pad-mod-label" style="margin-top:14px" data-page-node-id="wA0SZwf3eADxyqZZHFBR54">当前数值 · <span id="padModWeaponName" data-page-node-id="4hX0kHru3R3bcJE6DBA6qW"></span></div>
+          <div id="padModStats" class="pad-mod-stats" data-page-node-id="dPJ9qG6D6FCxmGemD3TiqQ"></div>
+        </div>
+        <div class="pad-mod-right" id="padModSlots" data-page-node-id="fDadeH8PmakgqB7DOEzZ1g"></div>
+      </div>
+      <div class="pad-mod-foot" data-page-node-id="CBs1c1TdL0RBWXBgKEycc2">
+        <button id="padModEquip" class="btn btn-primary" data-page-node-id="FYmKJ2SSsI0fk6BuZ29AdC">拿到手上</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 皮肤装配（L） ================= -->
+  <div id="skinPicker" class="screen hidden">
+    <div class="modal wide skin-modal">
+      <h2>枪械皮肤 · 按 L 装配</h2>
+      <p class="range-modal-tip" id="skinPickerTip">已购买的皮肤可随时切换，未购买的请到军械库「皮肤」分类用游戏币购买（每款 100 万）。</p>
+      <div id="skinPickerGrid" class="card-grid"></div>
+      <button class="btn-ghost" id="skinPickerClose">关闭</button>
+    </div>
+  </div>
+
+  <!-- ================= 暂停 ================= -->
+  <div id="pause" class="screen hidden" data-page-node-id="eUtAOo3ZPOl3jlSTMD4eNz">
+    <div class="modal" data-page-node-id="byVeqN16ncP1NiEtF9aNIo">
+      <h2 data-page-node-id="RevA9moGFg4vDIHpcTFX1l">作战暂停</h2>
+      <p class="modal-sub" data-page-node-id="RyPMwoQvHm2AkbNwYZ84xH">战区保持静止，随时可以回来。</p>
+      <div class="modal-stats" id="pauseStats" data-page-node-id="aIUErxSuUlMhqU8zYlnmPo"></div>
+      <button class="btn-primary" id="resumeBtn" data-page-node-id="mlIflfJLoK5v7b3Mx1SjM9">继续作战</button>
+      <button class="btn-ghost" id="quitBtn" data-page-node-id="PSRj6Gj060tBMn8ZWMs5kJ">撤离并结算</button>
+    </div>
+  </div>
+
+  <!-- ================= 结算 ================= -->
+  <div id="result" class="screen hidden" data-page-node-id="m1WChv9HVFHxy74n6KiqEM">
+    <div class="modal" data-page-node-id="BIG0fBbxxhrGp0DPeAqQEi">
+      <h2 id="resultTitle" data-page-node-id="wzHOYtUtWA5bWfoRRLNlnn">作战结束</h2>
+      <p class="modal-sub" id="resultSub" data-page-node-id="SGnhivrxZCCZxVFwhwOlee"></p>
+      <div class="modal-stats" id="resultStats" data-page-node-id="5Aft5cQVrv01UjuUBigGew"></div>
+      <button class="btn-primary" id="resultBack" data-page-node-id="GVOIh2IlEuSerYbF74rxT5">返回大厅</button>
+    </div>
+  </div>
+
+  <!-- ================= 选枪弹窗 ================= -->
+  <div id="picker" class="screen hidden" data-page-node-id="QGtK41wuLYp94AS7icwIyE">
+    <div class="modal wide" data-page-node-id="JFBY8qgD1DOvZtkfD8GScw">
+      <h2 id="pickerTitle" data-page-node-id="SfBrqeqG5wDAYFOHFcTKNB">选择装备</h2>
+      <div class="card-grid" id="pickerGrid" data-page-node-id="Q8QGklOtzgEbfBIH1S6Yax"></div>
+      <button class="btn-ghost" id="pickerClose" data-page-node-id="5RnAsEAEC9HzayBomS6Svo">关闭</button>
+    </div>
+  </div>
+
+  <!-- ================= 加载遮罩 ================= -->
+  <div id="loading" class="screen" data-page-node-id="U35cOulGXEeL3xbhCZVoGC">
+    <div class="loader" data-page-node-id="CAwUtZb35XSgb1hafz9Cr2">
+      <div class="loader-bar" data-page-node-id="mq8Zu0O366KRKHGPDd2W5Y"><div class="loader-fill" data-page-node-id="SAUik6unxvSMShgGeeYNQm"></div></div>
+      <div class="loader-text" id="loaderText" data-page-node-id="ajbbyFYib4IJ5Eqz99vhLs">正在装配武器…</div>
+    </div>
+  </div>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/boot.js"></script>
+</body>
+
+</html>

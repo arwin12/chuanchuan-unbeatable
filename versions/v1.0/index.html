@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>川川超级无敌</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121920'/%3E%3Ctext x='16' y='23' font-size='15' font-weight='bold' text-anchor='middle' fill='%23ffb020'%3ECC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ================= 主菜单 / 战术大厅 ================= -->
+  <div id="lobby" class="screen">
+    <div class="lobby-bg"></div>
+    <header class="lobby-head">
+      <div class="brand">
+        <div class="brand-mark">▲</div>
+        <div>
+          <h1>川川<span>超级无敌</span></h1>
+          <p class="brand-sub">方块战术射击</p>
+        </div>
+      </div>
+      <div class="wallet">
+        <span class="wallet-icon">$</span>
+        <span id="lobbyCash">0</span>
+      </div>
+    </header>
+
+    <nav class="lobby-tabs">
+      <button class="tab active" data-tab="deploy">出击</button>
+      <button class="tab" data-tab="loadout">装备栏</button>
+      <button class="tab" data-tab="armory">军械库</button>
+      <button class="tab" data-tab="ammo">弹药补给</button>
+      <button class="tab" data-tab="mods">枪械改装</button>
+      <button class="tab" data-tab="skills">技能</button>
+    </nav>
+
+    <main class="lobby-body">
+      <!-- ---------- 出击：地图选择 ---------- -->
+      <section class="pane active" id="pane-deploy">
+        <div class="pane-title">
+          <h2>选择作战地图</h2>
+          <p>7 张战区，各自的地形与节奏。每局坚持越久，收益越高。</p>
+        </div>
+        <div id="mapList" class="map-list"></div>
+        <div class="diff-row">
+          <span class="diff-label">敌人强度</span>
+          <div id="diffPicker" class="diff-picker"></div>
+        </div>
+        <div class="deploy-ammo" id="deployAmmo"></div>
+      </section>
+
+      <!-- ---------- 装备栏 ---------- -->
+      <section class="pane" id="pane-loadout">
+        <div class="pane-title">
+          <h2>装备栏</h2>
+          <p>主武器 / 副武器 / 护甲 / 战术道具。权重由护甲与枪托决定。</p>
+        </div>
+        <div class="loadout-grid">
+          <div class="slot-card" data-slot="primary">
+            <div class="slot-label">主武器</div>
+            <div class="slot-body" id="slotPrimary"></div>
+            <button class="btn-mini" data-pick="primary">更换</button>
+          </div>
+          <div class="slot-card" data-slot="secondary">
+            <div class="slot-label">副武器</div>
+            <div class="slot-body" id="slotSecondary"></div>
+            <button class="btn-mini" data-pick="secondary">更换</button>
+          </div>
+          <div class="slot-card" data-slot="armor">
+            <div class="slot-label">护甲</div>
+            <div class="slot-body" id="slotArmor"></div>
+            <button class="btn-mini" data-pick="armor">更换</button>
+          </div>
+          <div class="slot-card" data-slot="helmet">
+            <div class="slot-label">头盔</div>
+            <div class="slot-body" id="slotHelmet"></div>
+            <button class="btn-mini" data-pick="helmet">更换</button>
+          </div>
+          <div class="slot-card" data-slot="gear">
+            <div class="slot-label">战术道具</div>
+            <div class="slot-body" id="slotGear"></div>
+          </div>
+        </div>
+        <div class="stat-panel" id="loadoutStats"></div>
+      </section>
+
+      <!-- ---------- 军械库 / 商店 ---------- -->
+      <section class="pane" id="pane-armory">
+        <div class="pane-title">
+          <h2>军械库</h2>
+          <p>用战斗积攒的金币购买枪械与护甲。已购武器永久解锁。</p>
+        </div>
+        <div class="filter-row" id="armoryFilter"></div>
+        <div id="armoryGrid" class="card-grid"></div>
+      </section>
+
+      <!-- ---------- 弹药补给 ---------- -->
+      <section class="pane" id="pane-ammo">
+        <div class="pane-title">
+          <h2>弹药补给</h2>
+          <p>弹药无限供应，可反复补充；同一种补给每买一次，单价永久上涨 ¥500。每次进入战区会从仓库出库备弹，战区内击杀与波次奖励也会掉落弹药。</p>
+        </div>
+        <div class="pane-subtitle">选择弹药等级</div>
+        <div class="ammo-tier-row" id="ammoTierPicker"></div>
+        <div class="ammo-stock" id="ammoStock"></div>
+        <div id="ammoGrid" class="card-grid"></div>
+      </section>
+
+      <!-- ---------- 枪械改装 ---------- -->
+      <section class="pane" id="pane-mods">
+        <div class="pane-title">
+          <h2>枪械改装</h2>
+          <p>每把枪 9 个改装位。左侧预览实时更新，右侧可安装 / 卸下。</p>
+        </div>
+        <div class="mods-wrap">
+          <div class="mods-left">
+            <div class="gun-selector" id="gunSelector"></div>
+            <div class="gun-preview">
+              <canvas id="previewCanvas"></canvas>
+              <div class="preview-hint">拖动旋转 · 滚轮缩放</div>
+            </div>
+            <div class="gun-stats" id="gunStats"></div>
+          </div>
+          <div class="mods-right" id="modsRight"></div>
+        </div>
+      </section>
+
+      <!-- ---------- 技能 ---------- -->
+      <section class="pane" id="pane-skills">
+        <div class="pane-title">
+          <h2>作战技能</h2>
+          <p>四个主动技能，独立冷却。冷却结束自动就绪。</p>
+        </div>
+        <div id="skillList" class="skill-list"></div>
+        <div class="pane-title" style="margin-top:26px">
+          <h2>生存系统</h2>
+          <p>饱食度会随移动与战斗下降。低于 30 时无法自动回血；归零会持续掉血。吃口粮或击杀敌人恢复。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lobby-foot">
+      <div class="foot-left">
+        <span class="kv">等级 <b id="lobbyLevel">1</b></span>
+        <span class="kv">最高波次 <b id="lobbyBest">0</b></span>
+      </div>
+      <button id="deployBtn" class="btn-primary">进入战区</button>
+    </footer>
+  </div>
+
+  <!-- ================= 游戏中 HUD ================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="bar-row">
+          <span class="bar-label">HP</span>
+          <div class="bar hp-bar">
+            <div class="bar-fill" id="hpFill"></div>
+            <span class="bar-text" id="hpText">100</span>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">护甲</span>
+          <div class="bar armor-bar">
+            <div class="bar-fill" id="armorFill"></div>
+            <span class="bar-text" id="armorText">0</span>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">头盔</span>
+          <div class="bar helmet-bar">
+            <div class="bar-fill" id="helmetFill"></div>
+            <span class="bar-text" id="helmetText">0%</span>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">饱食</span>
+          <div class="bar food-bar">
+            <div class="bar-fill" id="foodFill"></div>
+            <span class="bar-text" id="foodText">100</span>
+          </div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="wave-info">
+          <div class="wave-num">波次 <b id="waveNum">1</b></div>
+          <div class="enemy-count"><i class="dot"></i><span id="enemyLeft">0</span> 名敌人</div>
+        </div>
+        <div class="objective" id="objectiveText">清除全部敌人</div>
+      </div>
+      <div class="hud-right">
+        <div class="cash-hud"><span>$</span><b id="hudCash">0</b></div>
+        <div class="kill-hud">击杀 <b id="hudKills">0</b></div>
+        <div class="kda-hud">命中率 <b id="hudAcc">--</b></div>
+      </div>
+    </div>
+
+    <div id="crosshair">
+      <div class="ch ch-t"></div>
+      <div class="ch ch-b"></div>
+      <div class="ch ch-l"></div>
+      <div class="ch ch-r"></div>
+      <div class="ch-dot"></div>
+    </div>
+    <div id="interactHint" class="hidden">按 <kbd>F</kbd> 打开武器选择</div>
+    <div id="scopeOverlay" class="hidden">
+      <div class="scope-vignette"></div>
+      <div class="scope-ring"></div>
+      <div class="scope-h"></div>
+      <div class="scope-v"></div>
+      <div class="scope-dot"></div>
+      <span class="scope-mark m1"></span><span class="scope-mark m2"></span>
+      <span class="scope-mark m3"></span><span class="scope-mark m4"></span>
+      <div class="scope-zoom" id="scopeZoom">4×</div>
+    </div>
+    <div id="spinWrap" class="hidden">
+      <div class="spin-label">枪管预热 <b id="spinText">0.0s</b></div>
+      <div class="spin-track"><div id="spinBar"></div></div>
+    </div>
+    <div id="hitMarker"></div>
+    <div id="damageDir"></div>
+    <div id="killFeed"></div>
+    <div id="popupFeed"></div>
+
+    <div class="hud-bottom">
+      <div class="weapon-panel">
+        <div class="wp-name" id="wpName">—</div>
+        <div class="wp-ammo"><b id="ammoMag">0</b><span id="ammoReserve">/ 0</span></div>
+        <div class="wp-reload" id="reloadHint">按 R 换弹</div>
+      </div>
+      <button id="opticToggle" class="optic-toggle" title="切换主镜 / 侧镜（V）">主镜 <kbd>V</kbd></button>
+      <div class="skill-panel" id="skillPanel"></div>
+      <div class="hint-panel">
+        <div><kbd>WASD</kbd> 移动 <kbd>Space</kbd> 跳跃 <kbd>Shift</kbd> 技能冲刺</div>
+        <div><kbd>左键</kbd> 射击 <kbd>右键</kbd> 开镜 <kbd>R</kbd> 换弹 <kbd>1/2</kbd> 切枪</div>
+        <div><kbd>Q</kbd> 急救 <kbd>E</kbd> 扫描 <kbd>F</kbd> 拾取 <kbd>Esc</kbd> 暂停</div>
+        <div id="lockHint" class="lock-hint"></div>
+      </div>
+    </div>
+
+    <div id="reloadBarWrap" class="hidden">
+      <div id="reloadBar"></div>
+    </div>
+  </div>
+
+  <!-- ================= 靶场：免费武器体验 ================= -->
+  <div id="rangePicker" class="screen hidden">
+    <div class="modal range-modal">
+      <div class="range-modal-head">
+        <h2>靶场 · 选择体验武器</h2>
+        <button id="rangePickerClose" class="btn-mini">关闭</button>
+      </div>
+      <p class="range-modal-tip">全部 20 把武器免费试用，无限弹药。仅限本张靶场地图，不会带入其他战区，也不会写入存档。</p>
+      <div id="rangeWeaponGrid" class="card-grid"></div>
+    </div>
+  </div>
+
+  <!-- ================= 暂停 ================= -->
+  <div id="pause" class="screen hidden">
+    <div class="modal">
+      <h2>作战暂停</h2>
+      <p class="modal-sub">战区保持静止，随时可以回来。</p>
+      <div class="modal-stats" id="pauseStats"></div>
+      <button class="btn-primary" id="resumeBtn">继续作战</button>
+      <button class="btn-ghost" id="quitBtn">撤离并结算</button>
+    </div>
+  </div>
+
+  <!-- ================= 结算 ================= -->
+  <div id="result" class="screen hidden">
+    <div class="modal">
+      <h2 id="resultTitle">作战结束</h2>
+      <p class="modal-sub" id="resultSub"></p>
+      <div class="modal-stats" id="resultStats"></div>
+      <button class="btn-primary" id="resultBack">返回大厅</button>
+    </div>
+  </div>
+
+  <!-- ================= 选枪弹窗 ================= -->
+  <div id="picker" class="screen hidden">
+    <div class="modal wide">
+      <h2 id="pickerTitle">选择装备</h2>
+      <div class="card-grid" id="pickerGrid"></div>
+      <button class="btn-ghost" id="pickerClose">关闭</button>
+    </div>
+  </div>
+
+  <!-- ================= 加载遮罩 ================= -->
+  <div id="loading" class="screen">
+    <div class="loader">
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <div class="loader-text" id="loaderText">正在装配武器…</div>
+    </div>
+  </div>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/boot.js"></script>
+</body>
+
+</html>
